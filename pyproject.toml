@@ -1,0 +1,16 @@
+[project]
+name = "skin-cancer-detection"
+version = "0.1.0"
+description = "Skin cancer detection AI"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+dependencies = [
+    "flask",
+    "tensorflow-cpu",
+    "pillow",
+    "numpy",
+    "pyyaml",
+    "gunicorn",
+]
+

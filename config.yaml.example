@@ -1,0 +1,9 @@
+models:
+  - id: "resnet50"
+    name: "ResNet50 (Standard)"
+    filename: "resnet50_skin_cancer.keras"
+    explanation: "This estimate is based on a ResNet50 model fine-tuned on HAM10000 dermoscopic images. It analyzes color variation, asymmetry, border irregularity and texture patterns to estimate malignancy risk. This tool is for educational and research use only and must not replace professional diagnosis."
+  - id: "vit"
+    name: "Vision Transformer (ViT)"
+    filename: "vit_skin_cancer.keras"
+    explanation: "This estimate uses a Vision Transformer (ViT) model, which applies self-attention mechanisms to capture global dependencies and long-range patterns in the image. It is particularly effective at identifying subtle structural anomalies across the entire lesion. Like other models, this is for research use only."

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Cancer Detection AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Skin Cancer Detection AI</h1>
+            <p class="subtitle">Advanced Dermatological Analysis</p>
+        </header>
+
+        <main>
+            <div class="card upload-card">
+                <div class="upload-area" id="drop-zone">
+                    <div class="icon-container">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3>Upload Image</h3>
+                    <p>Drag & drop or click to browse</p>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+
+                <div class="preview-area hidden" id="preview-area">
+                    <img id="image-preview" src="" alt="Preview">
+                    <button id="remove-image" class="icon-btn" title="Remove image">×</button>
+                </div>
+
+                <div class="controls">
+                    <div class="select-wrapper">
+                        <label for="model-select">Select Model</label>
+                        <select id="model-select">
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+                    <button id="analyze-btn" class="primary-btn" disabled>Analyze Image</button>
+                </div>
+            </div>
+
+            <div class="card result-card hidden" id="result-card">
+                <h2>Analysis Result</h2>
+                <div class="result-content">
+                    <div class="result-header">
+                        <span id="result-badge" class="badge">--</span>
+                        <span class="confidence-text">Confidence: <span id="confidence-val">--</span></span>
+                    </div>
+
+                    <p id="result-description" class="result-description">
+                        --
+                    </p>
+
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Low concern</span>
+                            <span>High concern</span>
+                        </div>
+                        <div class="scale-track">
+                            <div class="scale-gradient"></div>
+                            <div class="scale-marker" id="scale-marker"></div>
+                        </div>
+                    </div>
+
+                    <div class="model-explanation">
+                        <h3>Model explanation</h3>
+                        <p>This estimate is based on a ResNet50 model fine-tuned on dermatoscopic images. It analyzes
+                            color variation, asymmetry, border irregularity and texture patterns to estimate malignancy
+                            risk. This tool is for educational and research use only and must not replace professional
+                            diagnosis.</p>
+                    </div>
+
+                    <div id="malignant-warning" class="warning-box hidden">
+                        <p><strong>Important:</strong> This tool can be wrong. If the model flags "Needs review" or you
+                            feel worried about a lesion, schedule an appointment with a qualified clinician.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="disclaimer">
+                <strong>⚠️ Medical Disclaimer:</strong>
+                <p>This tool is for research and educational purposes only. It is NOT a diagnostic tool. Results should
+                    not be used for medical decision-making. Always consult a qualified healthcare professional for skin
+                    concerns.</p>
+            </div>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
