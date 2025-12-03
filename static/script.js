@@ -143,29 +143,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     confidenceVal.textContent = `${percentage}%`;
     scaleMarker.style.left = `${percentage}%`;
-
+    resultBadge.textContent = result.label;
+    
     // Update UI based on score
     if (rawScore < 0.3) {
       // Benign
-      resultBadge.textContent = "Benign";
       resultBadge.className = "badge benign";
       resultDescription.textContent = "The model detected patterns consistent with benign skin features. Continue routine self-exams.";
       malignantWarning.classList.add('hidden');
     } else if (rawScore < 0.5) {
       // Likely Benign
-      resultBadge.textContent = "Likely Benign";
       resultBadge.className = "badge likely-benign";
       resultDescription.textContent = "The lesion appears mostly benign, but has some minor irregular features. Monitor for changes.";
       malignantWarning.classList.add('hidden');
     } else if (rawScore < 0.7) {
       // Uncertain
-      resultBadge.textContent = "Uncertain";
       resultBadge.className = "badge uncertain";
       resultDescription.textContent = "The model is uncertain. The lesion has ambiguous features that require professional evaluation to rule out malignancy.";
       malignantWarning.classList.remove('hidden');
     } else {
       // Needs Review
-      resultBadge.textContent = "Needs Review";
       resultBadge.className = "badge needs-review";
       resultDescription.textContent = "The model sees a pattern that may be consistent with a malignant lesion and recommends further clinical review.";
       malignantWarning.classList.remove('hidden');

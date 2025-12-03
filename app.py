@@ -52,12 +52,13 @@ def allowed_file(filename):
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
-def preprocess_image(img_bytes):
-    # Resize to 224x224 as expected by ResNet50
+def preprocess_image(img_bytes, input_size):
+    # Resize according to model's expected input size from config (width, height)
     img = Image.open(io.BytesIO(img_bytes))
     if img.mode != 'RGB':
         img = img.convert('RGB')
-    img = img.resize((224, 224))
+    # input_size is expected to be [width, height]
+    img = img.resize((input_size[0], input_size[1]))
     x = image.img_to_array(img)
     x = np.expand_dims(x, axis=0)
     x = x / 255.0
@@ -91,12 +92,19 @@ def predict():
 
     if file and allowed_file(file.filename):
         try:
+            # Find model config for input size and validation
+            model_info = next((m for m in models_config if m['id'] == model_id), None)
+            if not model_info:
+                 return jsonify({'error': f'Model config for {model_id} not found'}), 500
+
+            input_size = model_info.get('input_size', [224, 224])
+
             model = load_model_by_id(model_id)
             if model is None:
                  return jsonify({'error': f'Model {model_id} not available'}), 500
 
             img_bytes = file.read()
-            processed_img = preprocess_image(img_bytes)
+            processed_img = preprocess_image(img_bytes, input_size)
             
             # Predict
             preds = model.predict(processed_img)
@@ -122,15 +130,30 @@ def predict():
                 }
             else:
                 # Multi-class
-                class_idx = np.argmax(preds[0])
-                score = float(preds[0][class_idx])
-                # Placeholder class names - user might need to update this
-                class_names = ['Low Concern', 'High Concern'] 
-                label = class_names[class_idx] if class_idx < len(class_names) else f"Class {class_idx}"
-                result = {
-                    'label': label,
-                    'confidence': f"{score:.2%}"
+                # HAM10000 7-class mapping
+                class_names = ['nv', 'mel', 'bkl', 'bcc', 'akiec', 'vasc', 'df']
+                class_details = {
+                    'nv': 'Melanocytic Nevi',
+                    'mel': 'Melanoma',
+                    'bkl': 'Benign Keratosis-like Lesions',
+                    'bcc': 'Basal Cell Carcinoma',
+                    'akiec': 'Actinic Keratoses',
+                    'vasc': 'Vascular Lesions',
+                    'df': 'Dermatofibroma'
                 }
+
+                # preds is (1, num_classes) -> take first row
+                class_idx = int(np.argmax(preds[0]))
+                score = float(preds[0][class_idx])
+                dx = class_names[class_idx]
+                
+                result = {
+                    'dx': dx,
+                    'label': class_details.get(dx, dx),
+                    'confidence': f"{score:.2%}",
+                    'raw_score': score
+                }
+                print(result)
 
             return jsonify(result)
         except Exception as e:

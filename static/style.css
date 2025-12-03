@@ -275,16 +275,23 @@ select:focus {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
 .badge {
-  padding: 0.35rem 0.75rem;
-  /* Smaller padding */
-  border-radius: 20px;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
   font-weight: 600;
   font-size: 0.8rem;
-  /* Smaller font size */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .badge.high-concern {

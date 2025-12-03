@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title desc">
+  <title id="title">Skin Cancer Detection</title>
+  <desc id="desc">Material-style icon for skin cancer detection AI</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded card background (Material style) -->
+  <rect x="4" y="4" width="40" height="40" rx="12" fill="url(#bg)" />
+
+  <!-- Circular lesion -->
+  <circle cx="24" cy="23" r="9" fill="#0f172a" opacity="0.9" />
+
+  <!-- Highlight arc -->
+  <path d="M18 20a7 7 0 0 1 7-5" fill="none" stroke="#f9fafb" stroke-width="1.6" stroke-linecap="round" opacity="0.9" />
+
+  <!-- Crosshair / analysis mark -->
+  <path d="M24 14v3M24 29v3M17 23h3M28 23h3" fill="none" stroke="#e5e7eb" stroke-width="1.6" stroke-linecap="round" />
+</svg>
+
+
